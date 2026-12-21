@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATH 9 – LESSON 6: Linear Inequalities in One Variable (3D Interactive)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js r128 & OrbitControls (Standard UMD scripts for zero ES-module/CORS issues) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .font-mono-math {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+        /* Custom Scrollbar */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Active Speaking Pulse */
+        @keyframes pulseSpeak {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
+        }
+        .speaking-now {
+            animation: pulseSpeak 1s infinite;
+            background-color: #2563eb !important;
+            color: #ffffff !important;
+            border-color: #1d4ed8 !important;
+        }
+        /* Smooth Vietnamese Toggle */
+        body.hide-vi .vi-text {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen overflow-hidden flex flex-col select-none">
+
+    <!-- TOP STUDIO HEADER BAR -->
+    <header class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 z-30 shrink-0 shadow-sm">
+        <!-- Lesson Identity -->
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 via-orange-500 to-emerald-500 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+                3D
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200">
+                        Math 9 • Lesson 6
+                    </span>
+                    <button onclick="speakEnglish('Math 9, Lesson 6: Linear Inequalities in One Variable.', this)" title="Listen to Lesson Title (English Only)" class="px-2 py-0.5 rounded-full bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white text-[11px] font-bold border border-blue-200 transition">
+                        🔊 Read Title
+                    </button>
+                </div>
+                <h1 class="text-xs sm:text-sm md:text-base font-extrabold text-slate-900 truncate mt-0.5">
+                    MATH 9 – LESSON 6: Linear Inequalities in One Variable
+                </h1>
+                <p class="vi-text text-[11px] font-semibold text-indigo-600 truncate">
+                    Bất phương trình bậc nhất một ẩn
+                </p>
+            </div>
+        </div>
+
+        <!-- Global Controls: Bilingual Toggle & English-Only Audio Bar -->
+        <div class="flex flex-wrap items-center gap-1.5">
+            <!-- Bilingual Translation Toggle -->
+            <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Language Display Mode">
+                <button id="btn-lang-en" onclick="setVietnameseVisible(false)" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+                    🇬🇧 English Only
+                </button>
+                <button id="btn-lang-envi" onclick="setVietnameseVisible(true)" class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow-xs">
+                    🇻🇳 EN + VI Dịch
+                </button>
+            </div>
+
+            <!-- Auto-Speak on 3D Click -->
+            <button id="btn-autospeak" onclick="toggleAutoSpeak()" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 text-xs font-bold transition">
+                🔊 Auto-Read EN: ON
+            </button>
+
+            <!-- English Speech Rate -->
+            <button id="btn-speed" onclick="toggleSpeechRate()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 border border-slate-200 transition">
+                1.0x Normal
+            </button>
+
+            <!-- Stop Speech -->
+            <button onclick="stopSpeech()" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-600 hover:text-white text-xs font-bold transition">
+                ⏹ Stop
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN 2-COLUMN WORKSPACE: 62% LEFT (3D STAGE) + 38% RIGHT (LEARNING PANEL) -->
+    <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+
+        <!-- LEFT COLUMN (62%): INTERACTIVE 3D STAGE -->
+        <section id="stage-wrapper" class="relative w-full lg:w-[62%] h-[46vh] lg:h-full bg-slate-100 overflow-hidden shrink-0 border-b lg:border-b-0 lg:border-r border-slate-200">
+            <!-- Three.js Canvas Mount -->
+            <div id="canvas-container" class="w-full h-full"></div>
+
+            <!-- Top-Left Interactive Hint Pill -->
+            <div class="absolute top-3 left-3 z-20 bg-white/90 backdrop-blur-md border border-slate-200 rounded-xl px-3 py-1.5 text-[11px] font-semibold text-slate-600 shadow-sm pointer-events-none">
+                <span>🖱️ Drag to rotate • Scroll to zoom • Click any 3D station to inspect & listen</span>
+                <span class="vi-text block text-indigo-600">Kéo chuột xoay 360° • Cuộn phóng to • Bấm vào trạm 3D để nghe đọc tiếng Anh</span>
+            </div>
+
+            <!-- Top-Right Reset View Button -->
+            <button onclick="focusStation('overview')" class="absolute top-3 right-3 z-20 bg-white/95 hover:bg-blue-600 text-slate-800 hover:text-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold shadow-sm transition">
+                🏠 Overview 3D
+            </button>
+
+            <!-- Bottom Floating 4-Station Selector Bar -->
+            <div class="absolute bottom-3 left-3 right-3 z-20 flex justify-center pointer-events-none">
+                <div class="bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl p-1.5 shadow-lg flex items-center gap-1 overflow-x-auto max-w-full pointer-events-auto">
+                    <button onclick="focusStation('overview')" data-nav="overview" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition bg-slate-900 text-white">
+                        All Stations
+                    </button>
+                    <button onclick="focusStation('concepts')" data-nav="concepts" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition text-slate-700 hover:bg-sky-50 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                        <span>1. Concepts & Solutions</span>
+                    </button>
+                    <button onclick="focusStation('steps')" data-nav="steps" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition text-slate-700 hover:bg-orange-50 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
+                        <span>2. 3 Solving Steps</span>
+                    </button>
+                    <button onclick="focusStation('golden')" data-nav="golden" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition text-slate-700 hover:bg-emerald-50 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span>3. Golden Rule</span>
+                    </button>
+                    <button onclick="focusStation('numberline')" data-nav="numberline" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition text-slate-700 hover:bg-purple-50 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                        <span>4. Number Line 3D</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT COLUMN (38%): SCROLLABLE LEARNING & INTERACTIVE PANEL -->
+        <aside class="w-full lg:w-[38%] flex-1 lg:h-full bg-white flex flex-col overflow-hidden">
+            <!-- 3 Clean Navigation Tabs -->
+            <div class="p-2.5 border-b border-slate-200 bg-slate-50 flex items-center gap-1.5 shrink-0">
+                <button onclick="switchTab('mindmap')" id="tab-mindmap" class="flex-1 py-2 px-2 rounded-xl text-xs font-bold transition bg-indigo-600 text-white shadow-xs">
+                    📘 Sơ đồ & Lý thuyết
+                </button>
+                <button onclick="switchTab('vocab')" id="tab-vocab" class="flex-1 py-2 px-2 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-200/70">
+                    🔤 Từ vựng (10)
+                </button>
+                <button onclick="switchTab('solver')" id="tab-solver" class="flex-1 py-2 px-2 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-200/70">
+                    🧮 Phòng giải 3D
+                </button>
+            </div>
+
+            <!-- Scrollable Panel Body -->
+            <div id="panel-body" class="flex-1 overflow-y-auto custom-scroll p-4 space-y-3.5 bg-slate-50/50">
+                <!-- Rendered dynamically via JavaScript -->
+            </div>
+
+            <!-- English-Only Audio Status Footer -->
+            <div class="px-4 py-2 bg-slate-900 text-white text-xs flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2 truncate">
+                    <span id="audio-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                    <span id="audio-status" class="truncate text-slate-300">English Speech Ready • Click any 3D station or 🔊 button</span>
+                </div>
+                <button onclick="stopSpeech()" class="text-slate-400 hover:text-rose-400 ml-2 font-bold shrink-0">
+                    ⏹ Stop
+                </button>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        // =========================================================================
+        // 1. COMPLETE LESSON 6 CURRICULUM DATA (ALL 3 REFERENCE SHEETS)
+        // =========================================================================
+        const LESSON6_CONTENT = {
+            stations: {
+                overview: {
+                    id: 'overview',
+                    badge: 'Math 9 • Lesson 6 Overview',
+                    badgeCls: 'bg-indigo-100 text-indigo-700',
+                    titleEn: 'Linear Inequalities in One Variable',
+                    titleVi: 'Bất phương trình bậc nhất một ẩn',
+                    speechEn: 'Lesson 6: Linear inequalities in one variable. Click any of the four 3D stations on the stage to explore Concepts and Solutions, Basic Solving Steps, Golden Rule and Key Reminders, and the 3D Number Line.',
+                    descEn: 'Explore the 4 interactive 3D stations: (1) Concepts & Solutions, (2) 3 Basic Solving Steps, (3) Golden Rule & Key Reminders, and (4) 3D Number Line Graph. Click any 3D object or speaker button to hear English pronunciation.',
+                    descVi: 'Khám phá 4 trạm mô hình 3D tương tác: (1) Khái niệm & Nghiệm của BPT, (2) 3 Bước giải cơ bản, (3) Quy tắc vàng & Lưu ý trọng tâm, và (4) Trục số 3D. Bấm vào mô hình 3D hoặc nút loa để nghe phát âm tiếng Anh.'
+                },
+                concepts: {
+                    id: 'concepts',
+                    badge: 'Station 1 • Concepts & Solutions',
+                    badgeCls: 'bg-sky-100 text-sky-700',
+                    titleEn: 'Concepts & Solutions of Linear Inequalities',
+                    titleVi: 'Khái niệm & Nghiệm của bất phương trình bậc nhất một ẩn',
+                    speechEn: 'Concepts and solutions. General forms with a not equal to zero: a x plus b is less than zero, a x plus b is greater than zero, a x plus b is less than or equal to zero, or a x plus b is greater than or equal to zero. A value x naught is a solution if a x naught plus b is less than zero is a true statement. Solving an inequality is finding all of its solutions.'
+                },
+                steps: {
+                    id: 'steps',
+                    badge: 'Station 2 • 3 Basic Solving Steps',
+                    badgeCls: 'bg-orange-100 text-orange-700',
+                    titleEn: 'Basic Solving Steps & How to Solve ax + b < 0',
+                    titleVi: 'Cách giải cơ bản bất phương trình bậc nhất một ẩn',
+                    speechEn: 'Basic solving steps. Step 1: Transpose and change sign. Move terms with the variable to one side, constants to the other side, and reverse signs when moving terms. Step 2: Simplify to standard form a x less than b or a x greater than b, with a not equal to zero. Step 3: Divide both sides by coefficient a. If a is greater than zero, keep the inequality sign. If a is less than zero, reverse the inequality sign!'
+                },
+                golden: {
+                    id: 'golden',
+                    badge: 'Station 3 • Golden Rule & Key Reminders',
+                    badgeCls: 'bg-emerald-100 text-emerald-700',
+                    titleEn: 'Golden Rule & Key Reminders',
+                    titleVi: 'Quy tắc vàng & Lưu ý trọng tâm',
+                    speechEn: 'Golden Rule! When multiplying or dividing both sides by a negative number, always reverse the inequality sign! For example: negative 2 x is greater than 4 implies x is less than negative 2. Follow the workflow: Identify form, Transpose and simplify, Divide by a watching the sign of a, and State solution.'
+                },
+                numberline: {
+                    id: 'numberline',
+                    badge: 'Station 4 • Number Line Representation',
+                    badgeCls: 'bg-purple-100 text-purple-700',
+                    titleEn: 'Graphing Solution Sets on a Number Line',
+                    titleVi: 'Biểu diễn tập nghiệm trên trục số',
+                    speechEn: 'Number line representation. For x less than a or x greater than a, use an open circle or parentheses because the endpoint is not included. For x less than or equal to a or x greater than or equal to a, use a closed circle or square brackets because the endpoint is included, and cross out the excluded region.'
+                }
+            },
+
+            // Complete 10-term Vocabulary List from Sheet 3
+            vocabulary: [
+                {
+                    id: 1,
+                    en: 'linear inequality in one variable',
+                    ipa: '/ˌlɪniər ɪnˌekwɑːləti/',
+                    vi: 'bất phương trình bậc nhất một ẩn',
+                    note: 'ax + b < 0  (a ≠ 0)',
+                    color: 'rose'
+                },
+                {
+                    id: 2,
+                    en: 'left-hand side (LHS)',
+                    ipa: '/left hænd saɪd/',
+                    vi: 'vế trái',
+                    note: 'in 3x + 5 < 11, LHS = 3x + 5',
+                    color: 'emerald'
+                },
+                {
+                    id: 3,
+                    en: 'right-hand side (RHS)',
+                    ipa: '/raɪt hænd saɪd/',
+                    vi: 'vế phải',
+                    note: 'in 3x + 5 < 11, RHS = 11',
+                    color: 'sky'
+                },
+                {
+                    id: 4,
+                    en: 'solution',
+                    ipa: '/səˈluːʃən/',
+                    vi: 'nghiệm của bất phương trình',
+                    note: 'x = 1 is a solution',
+                    color: 'orange'
+                },
+                {
+                    id: 5,
+                    en: 'inequality sign',
+                    ipa: '/ˌɪnɪˈkwɑːləti saɪn/',
+                    vi: 'dấu bất đẳng thức',
+                    note: '< ,  > ,  ≤ ,  ≥',
+                    color: 'lime'
+                },
+                {
+                    id: 6,
+                    en: 'solve an inequality',
+                    ipa: '/sɑːlv ən ɪnˌekwɑːləti/',
+                    vi: 'giải bất phương trình',
+                    note: 'find all solutions',
+                    color: 'purple'
+                },
+                {
+                    id: 7,
+                    en: 'reverse the inequality sign',
+                    ipa: '/rɪˈvɜːrs ðə ɪnˌekwɑːləti saɪn/',
+                    vi: 'đổi chiều dấu bất đẳng thức',
+                    note: 'when × or ÷ by negative number',
+                    color: 'pink'
+                },
+                {
+                    id: 8,
+                    en: 'add / subtract to both sides',
+                    ipa: '/æd / səˈbrækt tuː bəʊθ saɪdz/',
+                    vi: 'cộng / trừ cả hai vế',
+                    note: 'a < b ⇒ a + c < b + c',
+                    color: 'blue'
+                },
+                {
+                    id: 9,
+                    en: 'multiply / divide by a positive number',
+                    ipa: '/ˈmʌltɪplaɪ / dɪˈvaɪd baɪ ə ˈpɑːzətɪv ˈnʌmbər/',
+                    vi: 'nhân / chia với số dương',
+                    note: 'keep the same direction (c > 0)',
+                    color: 'amber'
+                },
+                {
+                    id: 10,
+                    en: 'multiply / divide by a negative number',
+                    ipa: '/ˈmʌltɪplaɪ / dɪˈvaɪd baɪ ə ˈneɡətɪv ˈnʌmbər/',
+                    vi: 'nhân / chia với số âm',
+                    note: 'reverse the sign (c < 0)',
+                    color: 'teal'
+                }
+            ]
+        };
+
+        // =========================================================================
+        // 2. APPLICATION STATE & STRICT ENGLISH-ONLY SPEECH ENGINE
+        // =========================================================================
+        const state = {
+            activeStation: 'overview',
+            activeTab: 'mindmap',
+            showVietnamese: true,
+            autoSpeak: true,
+            speechRate: 1.0,
+            vocabFilter: '',
+            // Interactive Solver State: ax + b <sign> 0 (default: -2x - 4 > 0  <=> -2x > 4 <=> x < -2)
+            coefA: -2,
+            coefB: -4,
+            ineqSign: '>' // '<' | '>' | '<=' | '>='
+        };
+
+        let englishVoice = null;
+
+        function initEnglishVoices() {
+            try {
+                if (!('speechSynthesis' in window)) return;
+                const pickVoice = () => {
+                    const voices = window.speechSynthesis.getVoices() || [];
+                    englishVoice =
+                        voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha'))) ||
+                        voices.find(v => v.lang === 'en-GB' && v.name.includes('Google')) ||
+                        voices.find(v => v.lang && (v.lang.startsWith('en-US') || v.lang.startsWith('en-GB') || v.lang.startsWith('en'))) ||
+                        null;
+                };
+                pickVoice();
+                window.speechSynthesis.onvoiceschanged = pickVoice;
+            } catch (e) {
+                console.warn('SpeechSynthesis init warning:', e);
+            }
+        }
+
+        /**
+         * Strictly speaks ONLY English text (`en-US`). Never reads Vietnamese.
+         */
+        function speakEnglish(text, btnEl = null) {
+            try {
+                if (!('speechSynthesis' in window)) {
+                    setAudioStatus('Speech synthesis not supported in this browser.');
+                    return;
+                }
+                window.speechSynthesis.cancel();
+                document.querySelectorAll('.speaking-now').forEach(el => el.classList.remove('speaking-now'));
+
+                const normalized = String(text)
+                    .replace(/<=/g, ' is less than or equal to ')
+                    .replace(/>=/g, ' is greater than or equal to ')
+                    .replace(/≤/g, ' is less than or equal to ')
+                    .replace(/≥/g, ' is greater than or equal to ')
+                    .replace(/≠/g, ' is not equal to ')
+                    .replace(/⇒/g, ' implies ')
+                    .replace(/⇔/g, ' if and only if ')
+                    .replace(/×/g, ' times ')
+                    .replace(/÷/g, ' divided by ')
+                    .replace(/\//g, ' or ');
+
+                const utter = new SpeechSynthesisUtterance(normalized);
+                utter.lang = 'en-US';
+                if (englishVoice) utter.voice = englishVoice;
+                utter.rate = state.speechRate;
+                utter.pitch = 1.02;
+
+                utter.onstart = () => {
+                    if (btnEl) btnEl.classList.add('speaking-now');
+                    const dot = document.getElementById('audio-dot');
+                    if (dot) dot.className = 'w-2 h-2 rounded-full bg-blue-400 animate-ping shrink-0';
+                    setAudioStatus(`Speaking (${state.speechRate}x EN): "${text}"`);
+                };
+
+                utter.onend = () => {
+                    if (btnEl) btnEl.classList.remove('speaking-now');
+                    const dot = document.getElementById('audio-dot');
+                    if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+                    setAudioStatus('English Speech Ready • Click any 3D station or 🔊 button');
+                };
+
+                utter.onerror = () => {
+                    if (btnEl) btnEl.classList.remove('speaking-now');
+                    const dot = document.getElementById('audio-dot');
+                    if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+                };
+
+                window.speechSynthesis.speak(utter);
+            } catch (err) {
+                console.warn('Speech error:', err);
+                setAudioStatus('English Speech Ready');
+            }
+        }
+
+        function stopSpeech() {
+            try {
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            } catch (e) {}
+            document.querySelectorAll('.speaking-now').forEach(el => el.classList.remove('speaking-now'));
+            const dot = document.getElementById('audio-dot');
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+            setAudioStatus('Stopped');
+        }
+
+        function setAudioStatus(msg) {
+            const el = document.getElementById('audio-status');
+            if (el) el.textContent = msg;
+        }
+
+        function setVietnameseVisible(visible) {
+            state.showVietnamese = visible;
+            document.body.classList.toggle('hide-vi', !visible);
+
+            const btnEn = document.getElementById('btn-lang-en');
+            const btnEnVi = document.getElementById('btn-lang-envi');
+            if (visible) {
+                btnEnVi.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow-xs';
+                btnEn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+            } else {
+                btnEn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-blue-600 text-white shadow-xs';
+                btnEnVi.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+            }
+            update3DSpriteLabels();
+        }
+
+        function toggleAutoSpeak() {
+            state.autoSpeak = !state.autoSpeak;
+            const btn = document.getElementById('btn-autospeak');
+            if (state.autoSpeak) {
+                btn.className = 'px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 text-xs font-bold transition';
+                btn.textContent = '🔊 Auto-Read EN: ON';
+            } else {
+                btn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-500 border border-slate-200 hover:bg-slate-200 text-xs font-bold transition';
+                btn.textContent = '🔇 Auto-Read EN: OFF';
+            }
+        }
+
+        function toggleSpeechRate() {
+            state.speechRate = state.speechRate === 1.0 ? 0.75 : 1.0;
+            document.getElementById('btn-speed').textContent = state.speechRate === 1.0 ? '1.0x Normal' : '0.75x Slow';
+        }
+
+        function switchTab(tabName) {
+            state.activeTab = tabName;
+            ['mindmap', 'vocab', 'solver'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabName) {
+                    btn.className = 'flex-1 py-2 px-2 rounded-xl text-xs font-bold transition bg-indigo-600 text-white shadow-xs';
+                } else {
+                    btn.className = 'flex-1 py-2 px-2 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-200/70';
+                }
+            });
+            renderPanel();
+        }
+
+        // =========================================================================
+        // 3. ALGEBRAIC SOLVER FOR ax + b (<, >, <=, >=) 0
+        // =========================================================================
+        function solveCurrentInequality() {
+            const { coefA, coefB, ineqSign } = state;
+            const signSym = ineqSign === '<=' ? '≤' : ineqSign === '>=' ? '≥' : ineqSign;
+            const flipSymMap = { '<': '>', '>': '<', '<=': '≥', '>=': '≤' };
+            const flipAsciiMap = { '<': '>', '>': '<', '<=': '>=', '>=': '<=' };
+
+            const isNegA = coefA < 0;
+            const finalSignSym = isNegA ? flipSymMap[ineqSign] : signSym;
+            const finalSignAscii = isNegA ? flipAsciiMap[ineqSign] : ineqSign;
+
+            const transposedRHS = -coefB;
+            const rawRoot = transposedRHS / coefA;
+            const rootVal = Number.isInteger(rawRoot) ? rawRoot : +rawRoot.toFixed(2);
+
+            const isStrict = (finalSignAscii === '<' || finalSignAscii === '>');
+            const isRightRay = (finalSignAscii === '>' || finalSignAscii === '>=');
+
+            const bPart = coefB === 0 ? '' : (coefB > 0 ? ` + ${coefB}` : ` − ${Math.abs(coefB)}`);
+            const originalEq = `${coefA}x${bPart} ${signSym} 0`;
+            const step1Eq = `${coefA}x ${signSym} ${transposedRHS}`;
+            const finalEq = `x ${finalSignSym} ${rootVal}`;
+
+            return {
+                originalEq,
+                step1Eq,
+                finalEq,
+                signSym,
+                finalSignSym,
+                finalSignAscii,
+                isNegA,
+                transposedRHS,
+                rootVal,
+                isStrict,
+                isRightRay
+            };
+        }
+
+        // =========================================================================
+        // 4. RIGHT PANEL RENDERER (MIND MAP, 10 VOCABULARY, 3D SOLVER LAB)
+        // =========================================================================
+        function renderPanel() {
+            const body = document.getElementById('panel-body');
+            if (!body) return;
+
+            if (state.activeTab === 'vocab') {
+                renderVocabTab(body);
+            } else if (state.activeTab === 'solver') {
+                renderSolverTab(body);
+            } else {
+                renderMindMapTab(body);
+            }
+        }
+
+        function renderMindMapTab(container) {
+            const st = LESSON6_CONTENT.stations[state.activeStation] || LESSON6_CONTENT.stations.overview;
+
+            let html = `
+                <!-- Active Station Banner -->
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${st.badgeCls}">${st.badge}</span>
+                        <button onclick="speakEnglish(\`${st.speechEn}\`, this)" class="px-3 py-1 rounded-xl bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white text-xs font-bold border border-blue-200 transition">
+                            🔊 Read EN
+                        </button>
+                    </div>
+                    <h2 class="text-sm sm:text-base font-extrabold text-slate-900">${st.titleEn}</h2>
+                    <p class="vi-text text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100">
+                        ${st.titleVi}
+                    </p>
+                    ${st.descEn ? `<p class="text-xs text-slate-600 leading-relaxed">${st.descEn}</p>` : ''}
+                    ${st.descVi ? `<p class="vi-text text-xs text-slate-500 italic border-l-2 border-indigo-400 pl-2.5">${st.descVi}</p>` : ''}
+                </div>
+
+                <!-- BLUE CARD: CONCEPTS & SOLUTIONS -->
+                <div class="bg-sky-50/70 rounded-2xl p-4 border border-sky-200 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-sky-900 uppercase tracking-wide">
+                            1. Concepts & Solutions <span class="vi-text text-sky-700 font-bold">(Khái niệm & Nghiệm của BPT)</span>
+                        </span>
+                        <button onclick="speakEnglish('Concepts and solutions. General form with a not equal to zero: a x plus b less than zero, greater than zero, less than or equal to zero, or greater than or equal to zero. A value x naught is a solution if substituting it makes a true statement.', this)" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition">
+                            🔊 Read EN
+                        </button>
+                    </div>
+                    <div class="bg-white rounded-xl p-3 border border-sky-200/80 space-y-1.5 text-xs">
+                        <div class="font-bold text-slate-800">General Form (a ≠ 0) <span class="vi-text text-indigo-600">/ Dạng tổng quát (a ≠ 0):</span></div>
+                        <div class="grid grid-cols-2 gap-1.5 font-mono-math font-bold text-sky-800">
+                            <div class="bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-100">• ax + b &lt; 0</div>
+                            <div class="bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-100">• ax + b &gt; 0</div>
+                            <div class="bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-100">• ax + b ≤ 0</div>
+                            <div class="bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-100">• ax + b ≥ 0</div>
+                        </div>
+                        <div class="pt-1 text-slate-700">
+                            <b>Solution of the Inequality:</b> A value <span class="font-mono-math font-bold">x₀</span> is a solution if <span class="font-mono-math font-bold">ax₀ + b &lt; 0</span> is a true statement. Solving an inequality is finding all of its solutions.
+                        </div>
+                        <div class="vi-text text-[11px] text-slate-500 bg-slate-50 p-2 rounded-lg">
+                            <b>Nghiệm của bất phương trình:</b> Số x₀ là nghiệm nếu ax₀ + b &lt; 0 là khẳng định đúng (ví dụ: trong 3x + 5 &lt; 11, LHS = 3x + 5, RHS = 11 và x = 1 là một nghiệm). Giải BPT là tìm tất cả các nghiệm của BPT đó.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ORANGE CARD: 3 BASIC SOLVING STEPS & HOW TO SOLVE ax + b < 0 -->
+                <div class="bg-orange-50/70 rounded-2xl p-4 border border-orange-200 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-orange-900 uppercase tracking-wide">
+                            2. Basic Solving Steps <span class="vi-text text-orange-700 font-bold">(3 Bước giải cơ bản)</span>
+                        </span>
+                        <button onclick="speakEnglish('Basic solving steps. Step 1: Transpose and change sign: a x is less than negative b. Step 2: Simplify to standard form with a not equal to zero. Step 3: Divide both sides by coefficient a. If a is greater than zero, keep sign: x is less than negative b over a. If a is less than zero, reverse sign: x is greater than negative b over a!', this)" class="px-2.5 py-1 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-bold transition">
+                            🔊 Read EN
+                        </button>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <div class="bg-white p-3 rounded-xl border border-orange-200/80">
+                            <div class="font-extrabold text-orange-700">Step 1: Transpose & Change Sign <span class="vi-text text-indigo-600">(Bước 1: Chuyển vế & Đổi dấu)</span></div>
+                            <p class="text-slate-600 mt-0.5">Move terms with the variable to one side, constants to the other side (<span class="font-mono-math font-bold">ax + b &lt; 0 ⇒ ax &lt; −b</span>).</p>
+                            <p class="vi-text text-[11px] text-slate-500 mt-0.5">Chuyển hạng tử chứa ẩn sang một vế, hằng số sang vế kia (đổi dấu khi chuyển vế: + thành −, − thành +).</p>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-xl border border-orange-200/80">
+                            <div class="font-extrabold text-amber-700">Step 2: Simplify to ax &lt; b or ax &gt; b <span class="vi-text text-indigo-600">(Bước 2: Thu gọn về dạng chuẩn, a ≠ 0)</span></div>
+                            <p class="text-slate-600 mt-0.5">Combine like terms to reach standard form (<span class="font-mono-math font-bold">a ≠ 0</span>).</p>
+                            <p class="vi-text text-[11px] text-slate-500 mt-0.5">Cộng trừ các hệ số đồng dạng để đưa về dạng chuẩn (a ≠ 0).</p>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-xl border border-rose-200">
+                            <div class="font-extrabold text-rose-700">Step 3: Divide both sides by coefficient a <span class="vi-text text-indigo-600">(Bước 3: Chia cả hai vế cho hệ số a)</span></div>
+                            <ul class="mt-1 space-y-1 font-mono-math text-[11px]">
+                                <li class="text-emerald-700 font-bold">• If a &gt; 0: Keep inequality sign (ax &lt; b ⇒ x &lt; b/a ; ax + b &lt; 0 ⇒ x &lt; −b/a)</li>
+                                <li class="text-rose-700 font-extrabold">• If a &lt; 0: REVERSE INEQUALITY SIGN! (ax &lt; b ⇒ x &gt; b/a ; ax + b &lt; 0 ⇒ x &gt; −b/a)</li>
+                            </ul>
+                            <p class="vi-text text-[11px] text-slate-500 mt-1">Nếu a &gt; 0: Giữ nguyên chiều BPT. Nếu a &lt; 0: ĐỔI CHIỀU BPT!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EMERALD/AMBER CARD: GOLDEN RULE & KEY REMINDERS -->
+                <div class="bg-emerald-50/70 rounded-2xl p-4 border border-emerald-200 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-emerald-900 uppercase tracking-wide">
+                            3. Golden Rule & Key Reminders <span class="vi-text text-emerald-700 font-bold">(Quy tắc vàng & Lưu ý)</span>
+                        </span>
+                        <button onclick="speakEnglish('Golden Rule! When multiplying or dividing both sides by a negative number, always reverse the inequality sign! For example: negative 2 x is greater than 4 implies x is less than negative 2.', this)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">
+                            🔊 Read EN
+                        </button>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs space-y-1">
+                        <div class="font-extrabold text-amber-900">⭐ Golden Rule! <span class="vi-text text-rose-700">(Quy tắc vàng!)</span></div>
+                        <p class="text-slate-800 font-semibold">Multiply/Divide by negative: <b>MUST REVERSE SIGN</b> (<span class="font-mono-math">a &lt; 0: '&lt;' → '&gt;', '≤' → '≥'</span>).</p>
+                        <div class="font-mono-math font-extrabold text-rose-700 bg-white px-2.5 py-1 rounded-lg border border-amber-200 inline-block">
+                            VD: −2x &gt; 4  ⇒  x &lt; −2
+                        </div>
+                        <p class="vi-text text-[11px] text-slate-600">Khi nhân hoặc chia cả hai vế với một SỐ ÂM, LUÔN ĐỔI CHIỀU dấu bất đẳng thức!</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-3 border border-emerald-200 text-xs space-y-1.5">
+                        <div><b>• Transpose terms:</b> Reverse signs (<span class="font-mono-math">+</span> becomes <span class="font-mono-math">−</span>, <span class="font-mono-math">−</span> becomes <span class="font-mono-math">+</span>). <span class="vi-text text-slate-500">(Chuyển vế nhớ đổi dấu)</span></div>
+                        <div><b>• Number line:</b> Open circle <span class="font-mono-math">○ / ( )</span> not included (<span class="font-mono-math">&lt;, &gt;</span>); Closed circle <span class="font-mono-math">● / [ ]</span> included (<span class="font-mono-math">≤, ≥</span>); cross out excluded region. <span class="vi-text text-slate-500">(Biểu diễn tập nghiệm trên trục số và gạch bỏ phần không lấy)</span></div>
+                        <div class="pt-1 border-t border-slate-100 font-bold text-emerald-800 text-[11px]">
+                            Workflow: Identify form → Transpose &amp; simplify → Divide by a (watch sign!) → State solution
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="switchTab('solver')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
+                    🧮 Open Interactive 3D Solver Lab (Phòng giải BPT 3D)
+                </button>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function renderVocabTab(container) {
+            const query = state.vocabFilter.trim().toLowerCase();
+            const filtered = LESSON6_CONTENT.vocabulary.filter(item =>
+                item.en.toLowerCase().includes(query) ||
+                item.vi.toLowerCase().includes(query) ||
+                item.note.toLowerCase().includes(query)
+            );
+
+            const allTermsSpeech = LESSON6_CONTENT.vocabulary.map(v => v.en).join(', ');
+
+            let html = `
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-sm font-extrabold text-slate-900">Math Vocabulary – Lesson 6 (10 Key Terms)</h2>
+                            <p class="vi-text text-[11px] text-indigo-600 font-medium">Bấm vào từng từ vựng để nghe phát âm tiếng Anh chuẩn</p>
+                        </div>
+                        <button onclick="speakEnglish(\`Lesson 6 vocabulary: ${allTermsSpeech}.\`, this)" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 transition">
+                            🔊 Read All
+                        </button>
+                    </div>
+
+                    <!-- Search Filter -->
+                    <input type="text" value="${state.vocabFilter}" oninput="state.vocabFilter=this.value; renderVocabTab(document.getElementById('panel-body'));" placeholder="Search English or Vietnamese term..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:outline-none focus:border-indigo-500">
+                </div>
+
+                <div class="space-y-2">
+            `;
+
+            filtered.forEach(item => {
+                const spoken = `${item.en}. Example: ${item.note}`;
+                html += `
+                    <div onclick="speakEnglish(\`${spoken}\`, this)" class="bg-white hover:bg-indigo-50/60 rounded-2xl p-3 border border-slate-200 shadow-xs cursor-pointer transition group">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-${item.color}-100 text-${item.color}-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                    ${item.id}
+                                </span>
+                                <div>
+                                    <div class="text-sm font-extrabold text-slate-900 group-hover:text-indigo-700 transition">${item.en}</div>
+                                    <div class="font-mono-math text-[11px] text-slate-500">${item.ipa}</div>
+                                    <div class="vi-text text-xs font-bold text-indigo-600 mt-0.5">${item.vi}</div>
+                                </div>
+                            </div>
+                            <button type="button" onclick="event.stopPropagation(); speakEnglish(\`${item.en}\`, this)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-700 text-xs font-bold transition shrink-0" title="Pronounce English term">
+                                🔊
+                            </button>
+                        </div>
+                        <div class="mt-2 pt-1.5 border-t border-slate-100 font-mono-math text-[11px] text-slate-600 flex items-center justify-between gap-2">
+                            <span>${item.note}</span>
+                            <button type="button" onclick="event.stopPropagation(); speakEnglish(\`${item.note}\`, this)" class="text-indigo-600 hover:underline font-sans font-bold shrink-0">
+                                🔊 Ex
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (filtered.length === 0) {
+                html += `<div class="text-center text-xs text-slate-400 py-6">No matching terms found.</div>`;
+            }
+
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function renderSolverTab(container) {
+            const sol = solveCurrentInequality();
+            const speechSol = `Solve ${sol.originalEq}. Step 1: Transpose constant to get ${sol.step1Eq}. Step 2: Divide both sides by ${state.coefA}. ${sol.isNegA ? 'Since a is negative, reverse the inequality sign!' : 'Since a is positive, keep the inequality sign.'} Conclusion: ${sol.finalEq}.`;
+
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-xs font-extrabold text-indigo-900 uppercase">3D Linear Inequality Solver</h2>
+                            <p class="vi-text text-[11px] text-slate-500">Giải BPT ax + b (&lt;, &gt;, ≤, ≥) 0 &amp; cập nhật Trục số 3D</p>
+                        </div>
+                        <button onclick="speakEnglish(\`${speechSol}\`, this)" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shrink-0">
+                            🔊 Read Solution
+                        </button>
+                    </div>
+
+                    <!-- Quick Presets from Lesson 6 Slides -->
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[11px] font-bold text-slate-500">Presets:</span>
+                        <button onclick="applyPreset(-2, -4, '>')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-mono-math text-[11px] font-bold">
+                            −2x − 4 &gt; 0 (Golden Rule)
+                        </button>
+                        <button onclick="applyPreset(1, -3, '<')" class="px-2 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-mono-math text-[11px] font-bold">
+                            x − 3 &lt; 0
+                        </button>
+                        <button onclick="applyPreset(3, -6, '<=')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-mono-math text-[11px] font-bold">
+                            3x − 6 ≤ 0
+                        </button>
+                    </div>
+
+                    <!-- Inequality Sign Buttons -->
+                    <div>
+                        <div class="text-[11px] font-bold text-slate-600 mb-1">Inequality Sign <span class="vi-text text-indigo-600">(Dấu bất phương trình)</span>:</div>
+                        <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                            ${[
+                                { val: '<',  lbl: '<  (○)' },
+                                { val: '>',  lbl: '>  (○)' },
+                                { val: '<=', lbl: '≤  (●)' },
+                                { val: '>=', lbl: '≥  (●)' }
+                            ].map(item => `
+                                <button onclick="setSolverSign('${item.val}')" class="py-1.5 rounded-lg font-mono-math text-xs font-extrabold transition ${state.ineqSign === item.val ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-700 hover:bg-white'}">
+                                    ${item.lbl}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Sliders for Coefficient a (a != 0) & Constant b -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span>Coefficient a (a ≠ 0)</span>
+                                <span class="font-mono-math ${sol.isNegA ? 'text-rose-600 font-extrabold' : 'text-emerald-700'}">a = ${state.coefA}</span>
+                            </div>
+                            <input type="range" min="-5" max="5" step="1" value="${state.coefA}" oninput="setSolverA(this.value)" class="w-full accent-rose-600 cursor-pointer">
+                            <div class="text-[10px] font-bold mt-0.5 ${sol.isNegA ? 'text-rose-600' : 'text-emerald-600'}">
+                                ${sol.isNegA ? '⚠️ a < 0: REVERSE SIGN!' : '✓ a > 0: Keep sign'}
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span>Constant b</span>
+                                <span class="font-mono-math text-blue-700">b = ${state.coefB}</span>
+                            </div>
+                            <input type="range" min="-10" max="10" step="1" value="${state.coefB}" oninput="setSolverB(this.value)" class="w-full accent-blue-600 cursor-pointer">
+                            <div class="text-[10px] text-slate-400 mt-0.5">ax + b ${sol.signSym} 0</div>
+                        </div>
+                    </div>
+
+                    <!-- Step-by-Step Solution Output -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-3.5 space-y-2 font-mono-math text-xs">
+                        <div class="flex justify-between items-center border-b border-slate-700 pb-1.5">
+                            <span class="text-slate-400">Inequality:</span>
+                            <span class="text-cyan-300 font-extrabold text-sm">${sol.originalEq}</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-orange-300">Step 1 (Transpose):</span>
+                            <span>${sol.step1Eq}</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-300">Step 2 (Divide by ${state.coefA}):</span>
+                            <span class="${sol.isNegA ? 'text-rose-400 font-bold' : 'text-emerald-300'}">
+                                ${sol.isNegA ? 'REVERSE SIGN!' : 'Keep sign'}
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center pt-1.5 border-t border-slate-700 text-sm font-extrabold">
+                            <span class="text-emerald-400">Solution:</span>
+                            <span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">${sol.finalEq}</span>
+                        </div>
+                    </div>
+
+                    <!-- 3D Number Line Graph Legend -->
+                    <div class="p-3 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-950 space-y-1">
+                        <div class="font-extrabold flex items-center justify-between">
+                            <span>3D Number Line Graph: <span class="font-mono-math">${sol.finalEq}</span></span>
+                            <span class="px-2 py-0.5 rounded bg-white border border-purple-200 font-mono-math text-[11px]">
+                                ${sol.isStrict ? 'Open ○ / ( )' : 'Closed ● / [ ]'}
+                            </span>
+                        </div>
+                        <p class="text-[11px]">
+                            • Boundary at <b>x = ${sol.rootVal}</b> uses ${sol.isStrict ? 'an <b>open circle ○</b> (not included)' : 'a <b>closed sphere ●</b> (included)'}.
+                        </p>
+                        <p class="vi-text text-[11px] text-purple-800">
+                            • Điểm mốc <b>x = ${sol.rootVal}</b> dùng ${sol.isStrict ? 'vòng tròn rỗng ○ (không lấy)' : 'chấm tròn đặc ● (lấy cả điểm mốc)'}; tia nghiệm tô xanh, phần không lấy gạch đỏ.
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function applyPreset(a, b, sign) {
+            state.coefA = a;
+            state.coefB = b;
+            state.ineqSign = sign;
+            update3DNumberLine();
+            focusStation('numberline', false);
+            renderSolverTab(document.getElementById('panel-body'));
+        }
+
+        function setSolverSign(sign) {
+            state.ineqSign = sign;
+            update3DNumberLine();
+            focusStation('numberline', false);
+            renderSolverTab(document.getElementById('panel-body'));
+        }
+
+        function setSolverA(val) {
+            let num = parseInt(val, 10);
+            if (num === 0) num = 1; // Ensure a != 0
+            state.coefA = num;
+            update3DNumberLine();
+            focusStation('numberline', false);
+            renderSolverTab(document.getElementById('panel-body'));
+        }
+
+        function setSolverB(val) {
+            state.coefB = parseInt(val, 10);
+            update3DNumberLine();
+            focusStation('numberline', false);
+            renderSolverTab(document.getElementById('panel-body'));
+        }
+
+        // =========================================================================
+        // 5. THREE.JS 3D SCENE, HIGH-DPI SPRITES & INTERACTIVE MODELS
+        // =========================================================================
+        let scene, camera, renderer, controls, raycaster, mouse;
+        const clickableMeshes = [];
+        const spriteRegistry = [];
+
+        // Dynamic 3D animation objects
+        let stepBlocks = [];
+        let scaleBeam, lhsPan, rhsPan, warningTorusMat;
+        let nlOpenCircle, nlClosedSphere, nlGreenRay, nlGreenArrow, nlRedZone, nlRedSlashes;
+
+        const cameraTargetPos = new THREE.Vector3(0, 10.6, 17.6);
+        const controlsTargetLook = new THREE.Vector3(0, 1.5, 0);
+        let isCameraFlying = false;
+
+        const CAMERA_PRESETS = {
+            overview:   { pos: [0, 10.6, 17.6], look: [0, 1.5, 0] },
+            concepts:   { pos: [-7.6, 5.2, 8.2], look: [-6.4, 1.7, 0.8] },
+            steps:      { pos: [0, 6.2, 8.2],   look: [0, 2.2, -2.8] },
+            golden:     { pos: [7.6, 5.4, 8.2],  look: [6.4, 1.8, 0.8] },
+            numberline: { pos: [0, 5.0, 11.4],  look: [0, 1.4, 4.6] }
+        };
+
+        /**
+         * Cross-browser rounded rectangle helper (avoids native ctx.roundRect issues)
+         */
+        function drawRoundRect(ctx, x, y, w, h, r) {
+            const radius = Math.min(r, w / 2, h / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + w - radius, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+            ctx.lineTo(x + w, y + h - radius);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+            ctx.lineTo(x + radius, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        /**
+         * High-DPI 3D Sprite Label Generator with `depthTest: false` so labels never clip into meshes
+         */
+        function create3DSpriteLabel(enText, viText, bgColor, borderColor, position, scaleX = 3.4, scaleY = 1.15) {
+            const spriteMat = new THREE.SpriteMaterial({ transparent: true, depthTest: false });
+            const sprite = new THREE.Sprite(spriteMat);
+            sprite.position.copy(position);
+            sprite.scale.set(scaleX, scaleY, 1);
+            sprite.renderOrder = 999;
+            scene.add(sprite);
+
+            const entry = { sprite, enText, viText, bgColor, borderColor };
+            spriteRegistry.push(entry);
+            renderSpriteTexture(entry);
+            return sprite;
+        }
+
+        function renderSpriteTexture(entry) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 640;
+            canvas.height = 220;
+            const ctx = canvas.getContext('2d');
+
+            drawRoundRect(ctx, 12, 12, 616, 196, 36);
+            ctx.fillStyle = entry.bgColor;
+            ctx.fill();
+
+            ctx.lineWidth = 10;
+            ctx.strokeStyle = entry.borderColor;
+            ctx.stroke();
+
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            if (state.showVietnamese && entry.viText) {
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 34px system-ui, -apple-system, sans-serif';
+                ctx.fillText(entry.enText, 320, 82);
+
+                ctx.fillStyle = '#fef08a';
+                ctx.font = 'bold 26px system-ui, -apple-system, sans-serif';
+                ctx.fillText(entry.viText, 320, 146);
+            } else {
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 38px system-ui, -apple-system, sans-serif';
+                ctx.fillText(entry.enText, 320, 110);
+            }
+
+            if (entry.sprite.material.map) {
+                entry.sprite.material.map.dispose();
+            }
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.anisotropy = 4;
+            entry.sprite.material.map = tex;
+            entry.sprite.material.needsUpdate = true;
+        }
+
+        function update3DSpriteLabels() {
+            spriteRegistry.forEach(renderSpriteTexture);
+        }
+
+        function createCardMesh(lines, bgColor, borderColor, w = 1.6, h = 0.95) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 256;
+            const ctx = canvas.getContext('2d');
+
+            drawRoundRect(ctx, 10, 10, 492, 236, 30);
+            ctx.fillStyle = bgColor;
+            ctx.fill();
+
+            ctx.lineWidth = 10;
+            ctx.strokeStyle = borderColor;
+            ctx.stroke();
+
+            lines.forEach((line, idx) => {
+                ctx.fillStyle = line.color || '#0f172a';
+                ctx.font = line.font || 'bold 34px system-ui, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                const y = (256 / (lines.length + 1)) * (idx + 1);
+                ctx.fillText(line.text, 256, y);
+            });
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.anisotropy = 4;
+            return new THREE.Mesh(
+                new THREE.PlaneGeometry(w, h),
+                new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide })
+            );
+        }
+
+        function registerClickable(mesh, stationId) {
+            mesh.userData.stationId = stationId;
+            clickableMeshes.push(mesh);
+        }
+
+        function initThreeScene() {
+            const container = document.getElementById('canvas-container');
+            if (typeof THREE === 'undefined') {
+                container.innerHTML = '<div class="w-full h-full flex items-center justify-center p-6 text-center text-slate-600 font-bold">Three.js library failed to load. Please check your internet connection.</div>';
+                return false;
+            }
+
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xe0f2fe);
+            scene.fog = new THREE.FogExp2(0xe0f2fe, 0.016);
+
+            camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.set(...CAMERA_PRESETS.overview.pos);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            container.appendChild(renderer.domElement);
+
+            if (typeof THREE.OrbitControls === 'function') {
+                controls = new THREE.OrbitControls(camera, renderer.domElement);
+                controls.enableDamping = true;
+                controls.dampingFactor = 0.06;
+                controls.maxPolarAngle = Math.PI / 2 - 0.05;
+                controls.minDistance = 4.5;
+                controls.maxDistance = 28;
+                controls.target.set(...CAMERA_PRESETS.overview.look);
+                controls.addEventListener('start', () => { isCameraFlying = false; });
+            }
+
+            // Bright Academic Lighting
+            const hemiLight = new THREE.HemisphereLight(0xffffff, 0xbae6fd, 0.95);
+            hemiLight.position.set(0, 20, 0);
+            scene.add(hemiLight);
+
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
+            dirLight.position.set(10, 18, 12);
+            dirLight.castShadow = true;
+            dirLight.shadow.mapSize.width = 2048;
+            dirLight.shadow.mapSize.height = 2048;
+            scene.add(dirLight);
+
+            // Graph-Paper Floor
+            const floor = new THREE.Mesh(
+                new THREE.CircleGeometry(24, 64),
+                new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.85 })
+            );
+            floor.rotation.x = -Math.PI / 2;
+            floor.receiveShadow = true;
+            scene.add(floor);
+
+            const gridHelper = new THREE.GridHelper(32, 32, 0x93c5fd, 0xe2e8f0);
+            gridHelper.position.y = 0.01;
+            scene.add(gridHelper);
+
+            // Build all 4 3D Stations
+            buildStation1_Concepts();
+            buildStation2_Steps();
+            buildStation3_GoldenRule();
+            buildStation4_NumberLine();
+
+            // Raycasting
+            raycaster = new THREE.Raycaster();
+            mouse = new THREE.Vector2();
+
+            let downPos = { x: 0, y: 0 };
+            renderer.domElement.addEventListener('pointerdown', e => {
+                downPos = { x: e.clientX, y: e.clientY };
+            });
+
+            renderer.domElement.addEventListener('pointerup', e => {
+                if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) < 6) {
+                    const rect = renderer.domElement.getBoundingClientRect();
+                    mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                    mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                    raycaster.setFromCamera(mouse, camera);
+                    const hits = raycaster.intersectObjects(clickableMeshes, false);
+                    if (hits.length > 0 && hits[0].object.userData.stationId) {
+                        focusStation(hits[0].object.userData.stationId);
+                    }
+                }
+            });
+
+            renderer.domElement.addEventListener('pointermove', e => {
+                const rect = renderer.domElement.getBoundingClientRect();
+                mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                raycaster.setFromCamera(mouse, camera);
+                const hits = raycaster.intersectObjects(clickableMeshes, false);
+                renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+            });
+
+            // Responsive ResizeObserver + Window Resize
+            const handleResize = () => {
+                if (!renderer || !camera || !container) return;
+                const w = container.clientWidth;
+                const h = container.clientHeight;
+                if (w > 0 && h > 0) {
+                    camera.aspect = w / h;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(w, h);
+                }
+            };
+            window.addEventListener('resize', handleResize);
+            if (typeof ResizeObserver === 'function') {
+                new ResizeObserver(handleResize).observe(container);
+            }
+
+            update3DNumberLine();
+            return true;
+        }
+
+        // -------------------------------------------------------------------------
+        // STATION 1: CONCEPTS & SOLUTIONS (Left: General Forms, LHS/RHS, Crystal x0)
+        // -------------------------------------------------------------------------
+        function buildStation1_Concepts() {
+            const g = new THREE.Group();
+            g.position.set(-6.4, 0, 0.8);
+            scene.add(g);
+
+            const base = new THREE.Mesh(
+                new THREE.CylinderGeometry(2.9, 3.2, 0.32, 36),
+                new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.6 })
+            );
+            base.position.y = 0.16;
+            base.receiveShadow = true;
+            g.add(base);
+            registerClickable(base, 'concepts');
+
+            // 4 General Form Cards (a != 0)
+            const forms = ['ax + b < 0', 'ax + b > 0', 'ax + b ≤ 0', 'ax + b ≥ 0'];
+            forms.forEach((txt, idx) => {
+                const angle = (idx - 1.5) * 0.42;
+                const card = createCardMesh([
+                    { text: txt, color: '#0369a1', font: 'bold 44px monospace' },
+                    { text: 'a ≠ 0', color: '#475569', font: 'bold 28px sans-serif' }
+                ], '#ffffff', '#0ea5e9', 1.55, 0.95);
+                card.position.set(Math.sin(angle) * 2.1, 1.35 + (idx % 2) * 0.35, Math.cos(angle) * 1.4 - 0.5);
+                card.rotation.y = angle + Math.PI / 6;
+                g.add(card);
+                registerClickable(card, 'concepts');
+            });
+
+            // Central Solution x0 Octahedron Crystal
+            const crystal = new THREE.Mesh(
+                new THREE.OctahedronGeometry(0.55, 0),
+                new THREE.MeshStandardMaterial({ color: 0x0284c7, emissive: 0x0369a1, emissiveIntensity: 0.35, roughness: 0.2 })
+            );
+            crystal.position.set(0, 1.75, 0);
+            crystal.castShadow = true;
+            g.add(crystal);
+            registerClickable(crystal, 'concepts');
+
+            create3DSpriteLabel(
+                '1. Concepts & Solutions (a ≠ 0)',
+                'Khái niệm & Nghiệm của BPT',
+                '#0284c7',
+                '#ffffff',
+                new THREE.Vector3(-6.4, 3.65, 0.8)
+            );
+        }
+
+        // -------------------------------------------------------------------------
+        // STATION 2: 3 BASIC SOLVING STEPS (Center-Back: 3-Tier Staircase)
+        // -------------------------------------------------------------------------
+        function buildStation2_Steps() {
+            const g = new THREE.Group();
+            g.position.set(0, 0, -2.8);
+            scene.add(g);
+
+            const base = new THREE.Mesh(
+                new THREE.CylinderGeometry(3.8, 4.1, 0.35, 36),
+                new THREE.MeshStandardMaterial({ color: 0xffedd5, roughness: 0.6 })
+            );
+            base.position.y = 0.175;
+            base.receiveShadow = true;
+            g.add(base);
+            registerClickable(base, 'steps');
+
+            const steps = [
+                { x: -1.9, h: 1.2, color: 0xf97316, title: 'STEP 1: TRANSPOSE', sub: 'ax + b < 0 ⇒ ax < −b' },
+                { x: 0,    h: 2.0, color: 0xf59e0b, title: 'STEP 2: SIMPLIFY',  sub: 'Standard Form (a ≠ 0)' },
+                { x: 1.9,  h: 2.8, color: 0xe11d48, title: 'STEP 3: DIVIDE BY a', sub: 'a < 0 ⇒ REVERSE SIGN!' }
+            ];
+
+            steps.forEach((s, idx) => {
+                const block = new THREE.Mesh(
+                    new THREE.BoxGeometry(1.55, s.h, 1.55),
+                    new THREE.MeshStandardMaterial({ color: s.color, roughness: 0.3, metalness: 0.15 })
+                );
+                block.position.set(s.x, 0.35 + s.h / 2, 0);
+                block.castShadow = true;
+                block.receiveShadow = true;
+                g.add(block);
+                registerClickable(block, 'steps');
+                stepBlocks.push({ mesh: block, baseY: block.position.y, phase: idx * 1.1 });
+
+                const sign = createCardMesh([
+                    { text: s.title, color: '#ffffff', font: 'bold 30px sans-serif' },
+                    { text: s.sub,   color: '#fef08a', font: 'bold 24px monospace' }
+                ], '#1e293b', '#f97316', 1.75, 0.85);
+                sign.position.set(s.x, 0.35 + s.h + 0.65, 0);
+                g.add(sign);
+                registerClickable(sign, 'steps');
+            });
+
+            create3DSpriteLabel(
+                '2. 3 Basic Solving Steps',
+                '3 Bước giải cơ bản (Chuyển vế → Thu gọn → Chia a)',
+                '#ea580c',
+                '#ffffff',
+                new THREE.Vector3(0, 4.5, -2.8),
+                3.8,
+                1.2
+            );
+        }
+
+        // -------------------------------------------------------------------------
+        // STATION 3: GOLDEN RULE & BALANCE SCALE (Right: -2x > 4 => x < -2)
+        // -------------------------------------------------------------------------
+        function buildStation3_GoldenRule() {
+            const g = new THREE.Group();
+            g.position.set(6.4, 0, 0.8);
+            scene.add(g);
+
+            const base = new THREE.Mesh(
+                new THREE.CylinderGeometry(2.9, 3.2, 0.32, 36),
+                new THREE.MeshStandardMaterial({ color: 0xd1fae5, roughness: 0.6 })
+            );
+            base.position.y = 0.16;
+            base.receiveShadow = true;
+            g.add(base);
+            registerClickable(base, 'golden');
+
+            const pillar = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.14, 0.22, 2.0, 18),
+                new THREE.MeshStandardMaterial({ color: 0x059669, metalness: 0.35, roughness: 0.3 })
+            );
+            pillar.position.y = 1.15;
+            pillar.castShadow = true;
+            g.add(pillar);
+            registerClickable(pillar, 'golden');
+
+            scaleBeam = new THREE.Mesh(
+                new THREE.BoxGeometry(3.3, 0.15, 0.2),
+                new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.45, roughness: 0.25 })
+            );
+            scaleBeam.position.set(0, 2.15, 0);
+            g.add(scaleBeam);
+
+            const panGeo = new THREE.CylinderGeometry(0.62, 0.45, 0.15, 20);
+            const panMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.3 });
+
+            lhsPan = new THREE.Group();
+            lhsPan.position.set(-1.45, 1.55, 0);
+            const lhsBox = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), new THREE.MeshStandardMaterial({ color: 0x0284c7 }));
+            lhsBox.position.y = 0.35;
+            lhsPan.add(new THREE.Mesh(panGeo, panMat), lhsBox);
+            g.add(lhsPan);
+            registerClickable(lhsBox, 'golden');
+
+            rhsPan = new THREE.Group();
+            rhsPan.position.set(1.45, 1.55, 0);
+            const rhsBox = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), new THREE.MeshStandardMaterial({ color: 0xe11d48 }));
+            rhsBox.position.y = 0.35;
+            rhsPan.add(new THREE.Mesh(panGeo, panMat), rhsBox);
+            g.add(rhsPan);
+            registerClickable(rhsBox, 'golden');
+
+            warningTorusMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0xbe123c, emissiveIntensity: 0.45 });
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.08, 16, 32), warningTorusMat);
+            ring.position.set(0, 2.15, 0.35);
+            g.add(ring);
+
+            const card = createCardMesh([
+                { text: 'GOLDEN RULE: a < 0', color: '#be123c', font: 'bold 34px sans-serif' },
+                { text: '−2x > 4  ⇒  x < −2', color: '#047857', font: 'bold 34px monospace' }
+            ], '#ecfdf5', '#10b981', 3.0, 1.35);
+            card.position.set(0, 3.1, -0.4);
+            card.rotation.y = -Math.PI / 6;
+            g.add(card);
+            registerClickable(card, 'golden');
+
+            create3DSpriteLabel(
+                '3. Golden Rule & Balance',
+                'Quy tắc vàng: Nhân/Chia số âm đổi chiều',
+                '#059669',
+                '#ffffff',
+                new THREE.Vector3(6.4, 4.15, 0.8),
+                3.6,
+                1.2
+            );
+        }
+
+        // -------------------------------------------------------------------------
+        // STATION 4: INTERACTIVE 3D NUMBER LINE (-6 to +6)
+        // -------------------------------------------------------------------------
+        function buildStation4_NumberLine() {
+            const g = new THREE.Group();
+            g.position.set(0, 0, 4.6);
+            scene.add(g);
+
+            const base = new THREE.Mesh(
+                new THREE.BoxGeometry(7.2, 0.28, 2.6),
+                new THREE.MeshStandardMaterial({ color: 0xf3e8ff, roughness: 0.65 })
+            );
+            base.position.y = 0.14;
+            base.receiveShadow = true;
+            g.add(base);
+            registerClickable(base, 'numberline');
+
+            // Main Axis from -6 to +6 mapped to x in [-3.0, 3.0]
+            const axis = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.06, 0.06, 6.2, 16),
+                new THREE.MeshStandardMaterial({ color: 0x334155 })
+            );
+            axis.rotation.z = Math.PI / 2;
+            axis.position.set(0, 1.15, 0.2);
+            g.add(axis);
+            registerClickable(axis, 'numberline');
+
+            // Tick marks at every integer from -6 to +6
+            for (let val = -6; val <= 6; val++) {
+                const xPos = (val / 6) * 3.0;
+                const isZero = val === 0;
+                const tick = new THREE.Mesh(
+                    new THREE.BoxGeometry(isZero ? 0.08 : 0.04, isZero ? 0.36 : 0.22, 0.05),
+                    new THREE.MeshStandardMaterial({ color: isZero ? 0x0f172a : 0x64748b })
+                );
+                tick.position.set(xPos, 1.15, 0.2);
+                g.add(tick);
+            }
+
+            // Open Circle (Strict <, >)
+            nlOpenCircle = new THREE.Mesh(
+                new THREE.TorusGeometry(0.24, 0.07, 16, 32),
+                new THREE.MeshStandardMaterial({ color: 0x9333ea, emissive: 0x7e22ce, emissiveIntensity: 0.4 })
+            );
+            nlOpenCircle.position.set(-1.0, 1.15, 0.2);
+            g.add(nlOpenCircle);
+            registerClickable(nlOpenCircle, 'numberline');
+
+            // Closed Sphere (Non-strict <=, >=)
+            nlClosedSphere = new THREE.Mesh(
+                new THREE.SphereGeometry(0.25, 24, 24),
+                new THREE.MeshStandardMaterial({ color: 0x7e22ce, roughness: 0.25 })
+            );
+            nlClosedSphere.position.set(-1.0, 1.15, 0.2);
+            nlClosedSphere.visible = false;
+            g.add(nlClosedSphere);
+            registerClickable(nlClosedSphere, 'numberline');
+
+            // Emerald Solution Ray + Arrow Cone
+            nlGreenRay = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.09, 0.09, 1.0, 16),
+                new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.35 })
+            );
+            nlGreenRay.rotation.z = Math.PI / 2;
+            nlGreenRay.position.set(-2.0, 1.15, 0.2);
+            g.add(nlGreenRay);
+            registerClickable(nlGreenRay, 'numberline');
+
+            nlGreenArrow = new THREE.Mesh(
+                new THREE.ConeGeometry(0.2, 0.42, 16),
+                new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.35 })
+            );
+            nlGreenArrow.position.set(-3.0, 1.15, 0.2);
+            nlGreenArrow.rotation.z = Math.PI / 2;
+            g.add(nlGreenArrow);
+
+            // Red Crossed-Out Excluded Zone
+            nlRedZone = new THREE.Mesh(
+                new THREE.BoxGeometry(1.0, 0.06, 0.22),
+                new THREE.MeshStandardMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.55 })
+            );
+            nlRedZone.position.set(1.0, 1.15, 0.2);
+            g.add(nlRedZone);
+
+            nlRedSlashes = new THREE.Group();
+            g.add(nlRedSlashes);
+
+            create3DSpriteLabel(
+                '4. Number Line Graph (○ vs ●)',
+                'Biểu diễn tập nghiệm trên trục số',
+                '#7e22ce',
+                '#ffffff',
+                new THREE.Vector3(0, 2.75, 4.6),
+                3.5,
+                1.15
+            );
+        }
+
+        function update3DNumberLine() {
+            if (!nlOpenCircle || !nlClosedSphere || !nlGreenRay || !nlRedZone) return;
+            const sol = solveCurrentInequality();
+
+            const clamped = THREE.MathUtils.clamp(sol.rootVal, -5.5, 5.5);
+            const xRoot = (clamped / 6) * 3.0;
+            const leftEdge = -3.0;
+            const rightEdge = 3.0;
+
+            nlOpenCircle.visible = sol.isStrict;
+            nlClosedSphere.visible = !sol.isStrict;
+            nlOpenCircle.position.x = xRoot;
+            nlClosedSphere.position.x = xRoot;
+
+            let exStart = 0, exEnd = 0;
+
+            if (sol.isRightRay) {
+                const len = Math.max(0.25, rightEdge - xRoot);
+                nlGreenRay.scale.y = len;
+                nlGreenRay.position.x = xRoot + len / 2;
+
+                nlGreenArrow.position.x = rightEdge;
+                nlGreenArrow.rotation.z = -Math.PI / 2;
+
+                exStart = leftEdge;
+                exEnd = xRoot;
+            } else {
+                const len = Math.max(0.25, xRoot - leftEdge);
+                nlGreenRay.scale.y = len;
+                nlGreenRay.position.x = leftEdge + len / 2;
+
+                nlGreenArrow.position.x = leftEdge;
+                nlGreenArrow.rotation.z = Math.PI / 2;
+
+                exStart = xRoot;
+                exEnd = rightEdge;
+            }
+
+            const exLen = Math.max(0.2, exEnd - exStart);
+            nlRedZone.scale.x = exLen;
+            nlRedZone.position.x = exStart + exLen / 2;
+
+            if (nlRedSlashes) {
+                while (nlRedSlashes.children.length > 0) {
+                    nlRedSlashes.remove(nlRedSlashes.children[0]);
+                }
+                const slashGeo = new THREE.BoxGeometry(0.04, 0.34, 0.04);
+                const slashMat = new THREE.MeshBasicMaterial({ color: 0xe11d48 });
+                for (let sx = exStart + 0.18; sx < exEnd - 0.12; sx += 0.25) {
+                    const slash = new THREE.Mesh(slashGeo, slashMat);
+                    slash.position.set(sx, 1.15, 0.2);
+                    slash.rotation.z = -Math.PI / 5;
+                    nlRedSlashes.add(slash);
+                }
+            }
+        }
+
+        // =========================================================================
+        // 6. CAMERA FOCUS & ANIMATION LOOP
+        // =========================================================================
+        function focusStation(stationId, triggerAudio = true) {
+            state.activeStation = stationId;
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === stationId) {
+                    btn.className = 'nav-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition bg-slate-900 text-white';
+                } else {
+                    btn.className = 'nav-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition text-slate-700 hover:bg-slate-100';
+                }
+            });
+
+            const preset = CAMERA_PRESETS[stationId] || CAMERA_PRESETS.overview;
+            cameraTargetPos.set(...preset.pos);
+            controlsTargetLook.set(...preset.look);
+            isCameraFlying = true;
+
+            if (triggerAudio) {
+                if (state.activeTab === 'vocab') switchTab('mindmap');
+                else renderPanel();
+
+                const st = LESSON6_CONTENT.stations[stationId];
+                if (state.autoSpeak && st && st.speechEn) {
+                    speakEnglish(st.speechEn);
+                }
+            }
+        }
+
+        const clock = new THREE.Clock();
+
+        function animate() {
+            if (!renderer || !scene || !camera) return;
+            requestAnimationFrame(animate);
+            const elapsed = clock.getElapsedTime();
+
+            if (isCameraFlying) {
+                camera.position.lerp(cameraTargetPos, 0.06);
+                if (controls) controls.target.lerp(controlsTargetLook, 0.06);
+                if (camera.position.distanceTo(cameraTargetPos) < 0.05) {
+                    isCameraFlying = false;
+                }
+            }
+            if (controls) controls.update();
+            else camera.lookAt(controlsTargetLook);
+
+            // Station 2: Gentle step hover
+            stepBlocks.forEach(item => {
+                item.mesh.position.y = item.baseY + Math.sin(elapsed * 2 + item.phase) * 0.06;
+            });
+
+            // Station 3: Golden Rule Balance Scale reacts to sign of a
+            if (scaleBeam && lhsPan && rhsPan && warningTorusMat) {
+                const isNeg = state.coefA < 0;
+                const targetAngle = isNeg ? 0.24 : -0.24;
+                scaleBeam.rotation.z = THREE.MathUtils.lerp(scaleBeam.rotation.z, targetAngle, 0.08);
+                const off = Math.sin(scaleBeam.rotation.z) * 1.45;
+                lhsPan.position.y = 1.55 - off;
+                rhsPan.position.y = 1.55 + off;
+
+                warningTorusMat.color.setHex(isNeg ? 0xe11d48 : 0x10b981);
+                warningTorusMat.emissive.setHex(isNeg ? 0xbe123c : 0x059669);
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        window.onload = function () {
+            initEnglishVoices();
+            const ok = initThreeScene();
+            renderPanel();
+            if (ok) animate();
+        };
+    </script>
+</body>
+</html>
